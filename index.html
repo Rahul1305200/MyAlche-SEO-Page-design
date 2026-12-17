@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Capsules – new SEO sections (design preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,500&family=Lato:wght@400;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     PREVIEW-ONLY STYLES: copy of the live header, toolbar and
+     product cards so the new sections can be judged in context.
+     The live site already has these; do not ship this block.
+     ============================================================ -->
+<style>
+  :root{
+    /* tokens copied from myalche.com (go-custom-blocks) */
+    --gcb-color-yellow:#ffd600; --gcb-color-forest:#173528; --gcb-color-forest-light:#224b36;
+    --gcb-color-green:#91bd50; --gcb-color-green-deep:#42672f; --gcb-color-green-soft:#b5d27f;
+    --gcb-color-green-light:#abc976; --gcb-color-green-tint:#e7edd9;
+    --gcb-color-ink:#172037; --gcb-color-ink-soft:#30394d; --gcb-color-ink-muted:#676b70; --gcb-color-ink-faint:#99978e;
+    --gcb-color-navy:#18213d; --gcb-color-navy-deep:#10172d;
+    --gcb-color-cream:#f4f0e6; --gcb-color-page:#f8f6ef; --gcb-color-surface:#fffefa; --gcb-color-surface-alt:#f0ede4;
+    --gcb-color-border:#dedacf; --gcb-color-white:#fff;
+    --gcb-font-accent:"Fraunces",Georgia,"Times New Roman",serif;
+    --gcb-font-body:"Lato",Arial,Helvetica,sans-serif;
+    --gcb-font-heading:"Poppins","Lato",Arial,sans-serif;
+    --gcb-radius-s:6px; --gcb-radius-m:10px; --gcb-radius-l:14px; --gcb-radius-pill:999px;
+    --gcb-content-max:1400px; --gcb-gutter:clamp(18px,3vw,44px);
+    --gcb-ease:cubic-bezier(.22,.61,.36,1); --gcb-ease-out:cubic-bezier(.16,1,.3,1);
+    --mya-teal:#067161;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;font-family:var(--gcb-font-body);color:var(--gcb-color-ink);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  /* live header */
+  .pv-promo{background:linear-gradient(90deg,#067161 0,#25a491 52%,#74bfa0 100%);color:#fff;font:700 13px var(--gcb-font-body);letter-spacing:.025em;text-align:center;padding:9px 18px}
+  .pv-bar{background:var(--gcb-color-yellow);box-shadow:0 6px 18px rgba(24,33,61,.12)}
+  .pv-bar .in{max-width:var(--gcb-content-max);margin:0 auto;padding:0 var(--gcb-gutter);height:94px;display:flex;align-items:center;gap:40px}
+  .pv-bar img{height:50px;width:auto}
+  .pv-nav{display:flex;flex-wrap:wrap;gap:6px 26px;font:600 12px var(--gcb-font-heading);letter-spacing:.095em;text-transform:uppercase;color:var(--gcb-color-navy)}
+  .pv-nav a:first-child{color:var(--gcb-color-green-deep)}
+  .pv-right{margin-left:auto;display:flex;align-items:center;gap:22px;font:600 11.5px var(--gcb-font-heading);letter-spacing:.1em;text-transform:uppercase;color:var(--gcb-color-navy)}
+  .pv-search{background:var(--mya-teal);color:#fff;border-radius:99px;padding:9px 15px;font-size:11px;font-weight:700;letter-spacing:.08em}
+
+  /* live shop area: sidebar + toolbar + cards */
+  .pv-shop{max-width:var(--gcb-content-max);margin:0 auto;padding:28px var(--gcb-gutter) 56px;display:grid;grid-template-columns:260px 1fr;gap:28px}
+  .pv-side{border:1px solid #e8e6df;border-radius:16px;padding:22px;align-self:start}
+  .pv-side h4{margin:0 0 14px;font:700 13px var(--gcb-font-heading);letter-spacing:.14em;text-transform:uppercase;color:var(--gcb-color-ink)}
+  .pv-side li{list-style:none;padding:7px 0;font:400 15px var(--gcb-font-body);color:var(--gcb-color-ink-soft)}
+  .pv-side ul{margin:0;padding:0}
+  .pv-side li.on{color:var(--mya-teal);font-weight:700}
+  .pv-toolbar{background:#f7f6f1;border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;
+              font:600 14px var(--gcb-font-heading);color:#1a1f2e}
+  .pv-toolbar span:last-child{font:400 14px var(--gcb-font-body);color:var(--gcb-color-ink-muted)}
+  .pv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pv-card{background:#fff;border:.8px solid #e8e6df;border-radius:16px;box-shadow:0 2px 8px rgba(30,39,73,.05);padding:10px 10px 14px;display:flex;flex-direction:column}
+  .pv-card .media{background:var(--gcb-color-cream);border-radius:12px;padding:12px}
+  .pv-card img{border-radius:6px;aspect-ratio:1/1;object-fit:cover;width:100%}
+  .pv-card h3{margin:14px 6px 2px;font:600 15.5px/1.35 var(--gcb-font-heading);color:#1a1f2e}
+  .pv-card .tag{margin:0 6px;font:400 13.5px/1.4 var(--gcb-font-body);color:var(--gcb-color-ink-muted)}
+  .pv-card .price{margin:8px 6px 12px;font:800 18px var(--gcb-font-heading);color:var(--mya-teal)}
+  .pv-card .add{margin-top:auto;background:var(--mya-teal);color:#fff;border-radius:99px;padding:10px 14px;text-align:center;font:700 13px var(--gcb-font-heading);letter-spacing:.06em;text-transform:uppercase}
+
+  .pv-foot{background:var(--gcb-color-yellow);color:var(--gcb-color-forest);text-align:center;padding:60px 20px;font:700 13px var(--gcb-font-heading);letter-spacing:.14em;text-transform:uppercase}
+
+  @media (max-width:980px){ .pv-nav,.pv-right span{display:none} .pv-shop{grid-template-columns:1fr} .pv-side{display:none} .pv-grid{grid-template-columns:repeat(2,1fr)} }
+</style>
+
+<!-- ============================================================
+     SHIP THIS: styles for the new SEO sections.
+     Scoped to .mya-seo and built only from the site's own
+     go-custom-blocks tokens (--gcb-*), so it inherits any
+     future token changes.
+     ============================================================ -->
+<style id="mya-seo-css">
+  .mya-seo{--mya-teal:#067161;font-family:var(--gcb-font-body);color:var(--gcb-color-ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .mya-seo *,.mya-seo *::before,.mya-seo *::after{box-sizing:border-box}
+  .mya-seo :where(h1,h2,h3,p,ul,li,figure){margin:0;padding:0}
+  .mya-seo :where(ul){list-style:none}
+  .mya-seo :where(a){color:inherit;text-decoration:none}
+  .mya-seo .gcb-wrap{max-width:var(--gcb-content-max);margin-inline:auto;padding-inline:var(--gcb-gutter)}
+  .mya-seo section{position:relative}
+
+  /* headings: same recipe as the homepage section titles (Poppins 800 + Fraunces italic accent) */
+  .mya-seo .mya-title{font-family:var(--gcb-font-heading);font-weight:800;color:var(--mya-teal);letter-spacing:-.04em;line-height:.95;
+                      font-size:clamp(42px,6vw,84px)}
+  .mya-seo .gcb-serif{font-family:var(--gcb-font-accent);font-style:italic;font-weight:500;letter-spacing:-.03em;color:var(--gcb-color-green-deep)}
+  .mya-seo .mya-lead{font-size:clamp(17px,1.5vw,19.2px);line-height:1.55;color:var(--gcb-color-ink-soft)}
+  .mya-seo .mya-eyebrow{font:700 12.5px var(--gcb-font-heading);letter-spacing:.14em;text-transform:uppercase;color:var(--gcb-color-green-deep)}
+
+  /* buttons: identical to .gcb-btn / .gcb-btn--ghost */
+  .mya-seo .gcb-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:16px 24px;border:0;border-radius:var(--gcb-radius-pill);
+                    background:var(--gcb-color-green);color:var(--gcb-color-navy-deep);font:700 13px var(--gcb-font-heading);letter-spacing:.095em;text-transform:uppercase;
+                    transition:background .2s,transform .25s var(--gcb-ease)}
+  .mya-seo .gcb-btn svg{width:15px;height:15px;transition:transform .25s var(--gcb-ease)}
+  .mya-seo .gcb-btn:hover{background:var(--gcb-color-green-soft);transform:translateY(-2px)}
+  .mya-seo .gcb-btn:hover svg{transform:translateX(4px)}
+  .mya-seo .gcb-btn--ghost{background:transparent;color:var(--gcb-color-ink);border:1.5px solid rgba(23,32,55,.28);font-size:12.5px;padding:13px 22px;min-height:0;gap:9px;
+                           transition:background .2s,color .2s,border-color .2s}
+  .mya-seo .gcb-btn--ghost:hover{background:var(--gcb-color-navy);border-color:var(--gcb-color-navy);color:#fff;transform:none}
+
+  /* 1. category intro (sits above the toolbar + grid) */
+  .mya-intro{background:var(--gcb-color-cream);padding:clamp(40px,5vw,72px) 0 clamp(36px,4vw,56px);overflow:hidden}
+  .mya-intro .crumbs{font:400 13.5px var(--gcb-font-body);letter-spacing:.02em;color:#5c5e70;margin-bottom:18px}
+  .mya-intro .crumbs a:hover{color:var(--mya-teal)}
+  .mya-intro .row{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);align-items:end}
+  .mya-intro h1{font-family:var(--gcb-font-heading);font-weight:800;color:var(--mya-teal);letter-spacing:-.04em;line-height:.92;font-size:clamp(52px,9vw,115px)}
+  .mya-intro p{margin-bottom:22px}
+  .mya-intro .jump{display:flex;flex-wrap:wrap;gap:10px}
+
+  /* 2. botanical & herbal */
+  .mya-botanical{background:var(--gcb-color-page);padding:clamp(80px,12vw,154px) 0}
+  .mya-botanical .row{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center}
+  .mya-botanical .mya-title{margin:14px 0 26px}
+  .mya-botanical .mya-lead + .mya-lead{margin-top:14px}
+  .mya-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .mya-chips li{font:700 12px var(--gcb-font-heading);letter-spacing:.09em;text-transform:uppercase;color:var(--gcb-color-green-deep);
+                background:var(--gcb-color-green-tint);padding:10px 16px;border-radius:var(--gcb-radius-pill)}
+  .mya-arch{border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:4/5;background:var(--gcb-color-cream);box-shadow:0 30px 60px -30px rgba(23,53,40,.45)}
+  .mya-arch img{width:100%;height:100%;object-fit:cover}
+
+  /* 3. at a glance */
+  .mya-glance{background:#ddd8c5;padding:clamp(80px,12vw,154px) 0}
+  .mya-glance .box{display:grid;grid-template-columns:1fr 1.05fr;background:#fff;border:.8px solid #e8e6df;border-radius:28px;overflow:hidden;box-shadow:0 2px 8px rgba(30,39,73,.05)}
+  .mya-glance .pic{min-height:420px;background:var(--gcb-color-cream)}
+  .mya-glance .pic img{width:100%;height:100%;object-fit:cover}
+  .mya-glance .txt{padding:clamp(32px,4.5vw,64px)}
+  .mya-glance .mya-title{margin:14px 0 26px;font-size:clamp(38px,4.6vw,64px)}
+  .mya-facts li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-top:1px solid #e8e6df;font-size:16px;color:var(--gcb-color-ink-soft)}
+  .mya-facts li:last-child{border-bottom:1px solid #e8e6df}
+  .mya-facts b{font:700 12.5px var(--gcb-font-heading);letter-spacing:.1em;text-transform:uppercase;color:var(--mya-teal);padding-top:3px}
+  .mya-glance .gcb-btn{margin-top:32px}
+
+  /* 4. how to choose (forest, like the homepage principle section) */
+  .mya-choose{background:var(--gcb-color-forest);color:#fff;padding:clamp(80px,12vw,154px) 0;overflow:hidden}
+  .mya-choose::before{content:"";position:absolute;width:60vw;height:60vw;right:-20vw;top:-30vw;border-radius:50%;
+                      background:radial-gradient(closest-side,rgba(145,189,80,.22),transparent);pointer-events:none}
+  .mya-choose .head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+  .mya-choose .mya-title{color:#fff}
+  .mya-choose .gcb-serif{color:var(--gcb-color-green-light)}
+  .mya-choose .mya-eyebrow{color:var(--gcb-color-green-light)}
+  .mya-choose .head p{max-width:360px;color:rgba(255,255,255,.7);font-size:17px}
+  .mya-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+  .mya-step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:32px 28px 34px}
+  .mya-step .n{font:800 56px/1 var(--gcb-font-heading);letter-spacing:-.04em;color:var(--gcb-color-yellow);margin-bottom:26px}
+  .mya-step h3{font:700 21px/1.25 var(--gcb-font-heading);margin-bottom:10px}
+  .mya-step p{color:rgba(255,255,255,.7);font-size:15.5px}
+
+  /* 5. explore more */
+  .mya-explore{background:#eadfce;padding:clamp(72px,10vw,130px) 0}
+  .mya-explore .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+  .mya-links{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .mya-link{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border:.8px solid #e8e6df;border-radius:16px;
+            box-shadow:0 2px 8px rgba(30,39,73,.05);padding:26px 26px 26px 28px;transition:transform .25s var(--gcb-ease),box-shadow .25s}
+  .mya-link strong{display:block;font:700 20px var(--gcb-font-heading);letter-spacing:-.01em;color:var(--gcb-color-ink)}
+  .mya-link span{display:block;font-size:14px;color:var(--gcb-color-ink-muted);margin-top:3px}
+  .mya-link i{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(23,32,55,.28);display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
+  .mya-link i svg{width:15px;height:15px}
+  .mya-link:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,39,73,.1)}
+  .mya-link:hover i{background:var(--mya-teal);border-color:var(--mya-teal);color:#fff}
+
+  /* 6. faq */
+  .mya-faq{background:var(--gcb-color-cream);padding:clamp(80px,12vw,154px) 0}
+  .mya-faq .row{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
+  .mya-faq .mya-title{margin:14px 0 20px}
+  .mya-qa{background:#fff;border:.8px solid #e8e6df;border-radius:16px;box-shadow:0 2px 8px rgba(30,39,73,.05);margin-bottom:12px}
+  .mya-qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 24px;
+                  font:600 17px/1.35 var(--gcb-font-heading);color:var(--gcb-color-ink)}
+  .mya-qa summary::-webkit-details-marker{display:none}
+  .mya-qa summary i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gcb-color-green-tint);color:var(--gcb-color-green-deep);
+                    display:grid;place-items:center;font:600 20px/1 var(--gcb-font-heading);font-style:normal;transition:transform .3s var(--gcb-ease),background .2s,color .2s}
+  .mya-qa[open] summary i{transform:rotate(45deg);background:var(--mya-teal);color:#fff}
+  .mya-qa p{padding:0 24px 22px;color:var(--gcb-color-ink-soft);max-width:620px}
+
+  .mya-seo :focus-visible{outline:2px solid var(--gcb-color-green);outline-offset:3px;border-radius:4px}
+
+  @media (max-width:980px){
+    .mya-intro .row,.mya-botanical .row,.mya-glance .box,.mya-faq .row{grid-template-columns:1fr}
+    .mya-steps,.mya-links{grid-template-columns:1fr}
+    .mya-glance .pic{min-height:280px}
+    .mya-arch{max-width:420px;margin:0 auto}
+  }
+  @media (max-width:640px){ .mya-facts li{grid-template-columns:1fr;gap:4px} }
+  @media (prefers-reduced-motion:reduce){ .mya-seo *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<!-- ===== LIVE SITE HEADER (preview copy) ===== -->
+<div class="pv-promo">🚨 Now Offering AfterPay and Affirm | PAY LATER, Buy Now at checkout 🚨</div>
+<header class="pv-bar"><div class="in">
+  <a href="https://www.myalche.com/"><img src="https://www.myalche.com/wp-content/plugins/go-custom-blocks/assets/images/header/logo.webp" alt="MYALCHE"></a>
+  <nav class="pv-nav"><a href="#">Shop ▾</a><a href="#">Meal Prep Delivery</a><a href="#">Nutrition Guide</a><a href="#">News Articles | Blog Posts</a><a href="#">Gift Card</a></nav>
+  <div class="pv-right"><span>Login / Register</span><span class="pv-search">⌕ Search</span><span>$0.00</span></div>
+</div></header>
+
+<!-- =====================================================================
+     NEW · SECTION 1: CATEGORY INTRO  (place above the toolbar + grid)
+     ===================================================================== -->
+<div class="mya-seo">
+  <section class="mya-intro" aria-labelledby="mya-h1">
+    <div class="gcb-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="https://www.myalche.com/">Home</a> / <a href="https://www.myalche.com/shop/">Shop</a> / Health Capsules</nav>
+      <div class="row">
+        <h1 id="mya-h1">Health <span class="gcb-serif">Capsules</span></h1>
+        <div>
+          <p class="mya-lead">Explore MYALCHE's plant capsule collection. Compare botanical ingredients and capsule counts, then open any product page for its full label details and directions.</p>
+          <nav class="jump" aria-label="On this page">
+            <a class="gcb-btn gcb-btn--ghost" href="#mya-shop">Shop capsules</a>
+            <a class="gcb-btn gcb-btn--ghost" href="#mya-choose">Choosing capsules</a>
+            <a class="gcb-btn gcb-btn--ghost" href="#mya-faq">FAQs</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== LIVE SHOP AREA (preview copy, already on the site) ===== -->
+<div class="pv-shop" id="mya-shop">
+  <aside class="pv-side"><h4>Product Categories</h4>
+    <ul><li>Shop</li><li>Herbal Elixirs</li><li>Body Care</li><li>Juices / Drinks</li><li>Tea</li><li>Health Food Shop</li><li class="on">Health Capsules</li><li>Health Herbs</li><li>Wildcrafted Sea Moss</li></ul>
+  </aside>
+  <div>
+    <div class="pv-toolbar"><span>▥ Categories ▾</span><span>Home / Health Capsules</span></div>
+    <div class="pv-grid">
+      <article class="pv-card"><div class="media"><img src="https://www.myalche.com/wp-content/uploads/2026/10/Screenshot-2026-10-25-at-10.04.52-PM-600x600.png" alt="Full Body Detox Capsules"></div><h3>Full Body Detox Capsules | 30 Plant Capsules</h3><p class="tag">30 Plant Capsules</p><div class="price">$49.99</div><span class="add">Add to cart</span></article>
+      <article class="pv-card"><div class="media"><img src="https://www.myalche.com/wp-content/uploads/2026/10/Screenshot-2026-10-27-at-12.42.02-AM-600x600.png" alt="Multi Mineral Plant Capsules"></div><h3>Multi Mineral Plant Capsules | 30 Capsules</h3><p class="tag">30 Capsules</p><div class="price">$39.99</div><span class="add">Add to cart</span></article>
+      <article class="pv-card"><div class="media"><img src="https://www.myalche.com/wp-content/uploads/2026/10/Screenshot-2026-10-25-at-9.06.10-PM-600x600.png" alt="Fibroid Support Plant Capsules"></div><h3>Fibroid Support Plant Capsules | 60 Plant Capsules</h3><p class="tag">60 Plant Capsules</p><div class="price">$79.99</div><span class="add">Add to cart</span></article>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     NEW · SECTIONS 2–6  (place below the product grid, above the footer)
+     ===================================================================== -->
+<div class="mya-seo">
+
+  <!-- 2. Botanical & Herbal Capsules -->
+  <section class="mya-botanical" aria-labelledby="mya-bot">
+    <div class="gcb-wrap row">
+      <div>
+        <p class="mya-eyebrow">Plant-based capsules</p>
+        <h2 class="mya-title" id="mya-bot">Botanical &amp; <span class="gcb-serif">Herbal</span> Capsules</h2>
+        <p class="mya-lead">Our collection ranges from formulas built around a single botanical to blends with several herbal ingredients, all in plant capsules.</p>
+        <p class="mya-lead">Open any product page to see its botanical ingredients, capsule count and label directions.</p>
+        <ul class="mya-chips">
+          <li>Plant capsules</li><li>Single-botanical formulas</li><li>Multi-herb blends</li><li>30 &amp; 60 count</li>
+        </ul>
+      </div>
+      <figure class="mya-arch">
+        <img src="https://www.myalche.com/wp-content/uploads/2026/10/Screenshot-2026-10-25-at-10.19.22-PM-600x600.png" alt="MYALCHE Kidney Support Plant Capsules bottle held in hand" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Health Capsules at a Glance -->
+  <section class="mya-glance" aria-labelledby="mya-glance">
+    <div class="gcb-wrap">
+      <div class="box">
+        <div class="pic"><img src="https://www.myalche.com/wp-content/uploads/2026/07/Screenshot-2026-07-28-at-9.59.50-PM-1024x872.webp" alt="Dried botanical herbs and flowers" loading="lazy"></div>
+        <div class="txt">
+          <p class="mya-eyebrow">Quick facts</p>
+          <h2 class="mya-title" id="mya-glance">Health Capsules <span class="gcb-serif">at a Glance</span></h2>
+          <ul class="mya-facts">
+            <li><b>Format</b><span>Plant capsules</span></li>
+            <li><b>Ingredients</b><span>Listed on each product page</span></li>
+            <li><b>Capsule count</b><span>30 or 60, depending on the product</span></li>
+            <li><b>Directions</b><span>On the product page and bottle label</span></li>
+          </ul>
+          <a class="gcb-btn" href="#mya-shop">Browse health capsules
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How to Choose -->
+  <section class="mya-choose" id="mya-choose" aria-labelledby="mya-ch">
+    <div class="gcb-wrap">
+      <div class="head">
+        <div>
+          <p class="mya-eyebrow">Buying guide</p>
+          <h2 class="mya-title" id="mya-ch" style="margin-top:14px">How to Choose <span class="gcb-serif">Your Capsules</span></h2>
+        </div>
+        <p>Three quick checks before you add a bottle to your cart.</p>
+      </div>
+      <div class="mya-steps">
+        <div class="mya-step"><div class="n">01</div><h3>Check the ingredients</h3><p>Open the product page and review the botanical ingredient list for that formula.</p></div>
+        <div class="mya-step"><div class="n">02</div><h3>Compare capsule counts</h3><p>See how many capsules come in each bottle or pack before you order.</p></div>
+        <div class="mya-step"><div class="n">03</div><h3>Read the label directions</h3><p>Check the product label for directions and any product-specific information.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Explore More -->
+  <section class="mya-explore" aria-labelledby="mya-ex">
+    <div class="gcb-wrap">
+      <div class="head">
+        <h2 class="mya-title" id="mya-ex">Explore <span class="gcb-serif">More</span></h2>
+        <a class="gcb-btn gcb-btn--ghost" href="https://www.myalche.com/shop/">See all
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="mya-links">
+        <a class="mya-link" href="https://www.myalche.com/product-category/health-herbs/"><div><strong>Health Herbs</strong><span>Loose herbs and botanicals</span></div>
+          <i><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <a class="mya-link" href="https://www.myalche.com/product-category/herbal-elixirs/"><div><strong>Herbal Elixirs</strong><span>Liquid herbal blends</span></div>
+          <i><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <a class="mya-link" href="https://www.myalche.com/product-category/wildcrafted-sea-moss/"><div><strong>Wildcrafted Sea Moss</strong><span>Sea moss and gels</span></div>
+          <i><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section class="mya-faq" id="mya-faq" aria-labelledby="mya-fq">
+    <div class="gcb-wrap row">
+      <div>
+        <p class="mya-eyebrow">Questions</p>
+        <h2 class="mya-title" id="mya-fq">Frequently Asked <span class="gcb-serif">Questions</span></h2>
+        <p class="mya-lead">Quick answers about our health capsules.</p>
+      </div>
+      <div>
+        <details class="mya-qa" open><summary>Where can I find the ingredient list?<i>+</i></summary>
+          <p>Each product page lists the botanical ingredients for that formula. You can also find them on the bottle label.</p></details>
+        <details class="mya-qa"><summary>How many capsules come in a bottle?<i>+</i></summary>
+          <p>Most bottles hold 30 plant capsules and some hold 60. The count is shown with each product name.</p></details>
+        <details class="mya-qa"><summary>Where can I find the directions for a product?<i>+</i></summary>
+          <p>Directions are on each product page and printed on the bottle label.</p></details>
+        <details class="mya-qa"><summary>Where can I check shipping information?<i>+</i></summary>
+          <p>See our shipping page for delivery times and costs. <!-- dev: link the real shipping policy URL --></p></details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Where can I find the ingredient list?","acceptedAnswer":{"@type":"Answer","text":"Each product page lists the botanical ingredients for that formula. You can also find them on the bottle label."}},
+    {"@type":"Question","name":"How many capsules come in a bottle?","acceptedAnswer":{"@type":"Answer","text":"Most bottles hold 30 plant capsules and some hold 60. The count is shown with each product name."}},
+    {"@type":"Question","name":"Where can I find the directions for a product?","acceptedAnswer":{"@type":"Answer","text":"Directions are on each product page and printed on the bottle label."}},
+    {"@type":"Question","name":"Where can I check shipping information?","acceptedAnswer":{"@type":"Answer","text":"See our shipping page for delivery times and costs."}}]}
+  </script>
+</div>
+
+<!-- ===== LIVE SITE FOOTER (preview stand-in) ===== -->
+<footer class="pv-foot">MYALCHE · existing yellow site footer</footer>
+
+</body>
+</html>
