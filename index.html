@@ -130,10 +130,9 @@
   .mya-glance .pic img{width:100%;height:100%;object-fit:cover}
   .mya-glance .txt{padding:clamp(32px,4.5vw,64px)}
   .mya-glance .mya-title{margin:14px 0 26px;font-size:clamp(38px,4.6vw,64px)}
-  .mya-facts li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-top:1px solid #e8e6df;font-size:16px;color:var(--gcb-color-ink-soft)}
-  .mya-facts li:last-child{border-bottom:1px solid #e8e6df}
-  .mya-facts b{font:700 12.5px var(--gcb-font-heading);letter-spacing:.1em;text-transform:uppercase;color:var(--mya-teal);padding-top:3px}
-  .mya-glance .gcb-btn{margin-top:32px}
+  .mya-desc{border-top:1px solid #e8e6df;padding-top:26px}
+  .mya-desc p{font-size:clamp(17px,1.5vw,19.2px);line-height:1.65;color:var(--gcb-color-ink-soft)}
+  .mya-desc p + p{margin-top:14px}
 
   /* 4. how to choose (forest, like the homepage principle section) */
   .mya-choose{background:var(--gcb-color-forest);color:#fff;padding:clamp(80px,12vw,154px) 0;overflow:hidden}
@@ -184,7 +183,6 @@
     .mya-glance .pic{min-height:280px}
     .mya-arch{max-width:420px;margin:0 auto}
   }
-  @media (max-width:640px){ .mya-facts li{grid-template-columns:1fr;gap:4px} }
   @media (prefers-reduced-motion:reduce){ .mya-seo *{transition:none!important} }
 </style>
 </head>
@@ -266,14 +264,10 @@
         <div class="txt">
           <p class="mya-eyebrow">Quick facts</p>
           <h2 class="mya-title" id="mya-glance">Health Capsules <span class="gcb-serif">at a Glance</span></h2>
-          <ul class="mya-facts">
-            <li><b>Format</b><span>Plant capsules</span></li>
-            <li><b>Ingredients</b><span>Listed on each product page</span></li>
-            <li><b>Capsule count</b><span>30 or 60, depending on the product</span></li>
-            <li><b>Directions</b><span>On the product page and bottle label</span></li>
-          </ul>
-          <a class="gcb-btn" href="#mya-shop">Browse health capsules
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="mya-desc">
+            <p>Every MYALCHE health capsule comes in a plant capsule, with 30 or 60 capsules per bottle depending on the product.</p>
+            <p>You will find the full ingredient list on each product page, and the directions on both the product page and the bottle label.</p>
+          </div>
         </div>
       </div>
     </div>
